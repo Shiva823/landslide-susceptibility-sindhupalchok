@@ -9,6 +9,9 @@ import os
 import sys
 
 import joblib
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import rasterio
@@ -24,6 +27,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
 )
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
@@ -35,6 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.config import (
     BEST_MODEL_PKL,
     FEATURE_NAMES,
+    FIGURES_DIR,
     MODELS_DIR,
     RANDOM_SEED,
     RASTERS,
@@ -51,6 +56,7 @@ METRICS_CSV = os.path.join(MODELS_DIR, "model_metrics.csv")
 CONFUSION_CSV = os.path.join(MODELS_DIR, "confusion_matrices.csv")
 FEATURE_IMPORTANCE_CSV = os.path.join(MODELS_DIR, "feature_importance.csv")
 MODEL_SUMMARY_TXT = os.path.join(MODELS_DIR, "model_summary.txt")
+ROC_CURVES_DIR = os.path.join(FIGURES_DIR, "roc_curves")
 
 ASPECT_ENGINEERED_COLUMNS = ["Aspect_sin", "Aspect_cos"]
 MODEL_FEATURES = [
@@ -163,6 +169,29 @@ def _load_training_data():
     return df
 
 
+def _save_roc_curve(name, y_true, y_prob, output_dir=ROC_CURVES_DIR):
+    os.makedirs(output_dir, exist_ok=True)
+    fpr, tpr, _ = roc_curve(y_true, y_prob)
+
+    plt.figure(figsize=(6, 6))
+    plt.plot(fpr, tpr, label=f"{name} (AUC = {roc_auc_score(y_true, y_prob):.3f})", linewidth=2)
+    plt.plot([0, 1], [0, 1], linestyle="--", color="gray", linewidth=1)
+    plt.xlim([0.0, 1.0])
+    plt.ylim([0.0, 1.05])
+    plt.xlabel("False Positive Rate")
+    plt.ylabel("True Positive Rate")
+    plt.title(f"ROC Curve - {name}")
+    plt.legend(loc="lower right")
+    plt.grid(alpha=0.25)
+
+    safe_name = name.lower().replace(" ", "_").replace("/", "_")
+    path = os.path.join(output_dir, f"{safe_name}_roc_curve.png")
+    plt.tight_layout()
+    plt.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close()
+    return path
+
+
 def _evaluate_model(name, model, x_train, y_train, x_test, y_test):
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_SEED)
     cv_auc = cross_val_score(model, x_train, y_train, cv=cv, scoring="roc_auc")
@@ -171,6 +200,7 @@ def _evaluate_model(name, model, x_train, y_train, x_test, y_test):
     y_pred = model.predict(x_test)
     y_prob = model.predict_proba(x_test)[:, 1]
     tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()
+    roc_path = _save_roc_curve(name, y_test, y_prob)
 
     metrics = {
         "model": name,
@@ -183,6 +213,7 @@ def _evaluate_model(name, model, x_train, y_train, x_test, y_test):
         "test_recall": recall_score(y_test, y_pred, zero_division=0),
         "test_f1": f1_score(y_test, y_pred, zero_division=0),
         "test_roc_auc": roc_auc_score(y_test, y_prob),
+        "roc_curve_path": roc_path,
     }
     confusion = {
         "model": name,
@@ -337,6 +368,7 @@ def train_models():
     print(f"  Test rows : {len(x_test):,}")
 
     os.makedirs(MODELS_DIR, exist_ok=True)
+    os.makedirs(ROC_CURVES_DIR, exist_ok=True)
     metrics_rows = []
     confusion_rows = []
     fitted_models = {}
@@ -353,6 +385,7 @@ def train_models():
             f"    ROC-AUC={metrics['test_roc_auc']:.3f} "
             f"F1={metrics['test_f1']:.3f}"
         )
+        print(f"    ROC curve saved → {metrics['roc_curve_path']}")
 
     metrics_df = pd.DataFrame(metrics_rows).sort_values("test_roc_auc", ascending=False)
     confusion_df = pd.DataFrame(confusion_rows)
