@@ -13,9 +13,14 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import sys
 import traceback
 from urllib.parse import parse_qs, urlparse
-from dotenv import load_dotenv
 
 import requests
+
+try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover - optional dependency fallback
+    def load_dotenv():
+        return False
 
 load_dotenv()  # load variables from .env
 

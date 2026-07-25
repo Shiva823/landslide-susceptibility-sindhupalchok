@@ -3,7 +3,12 @@ import geopandas as gpd
 import json
 import os
 import time
-from dotenv import load_dotenv
+
+try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover - optional dependency fallback
+    def load_dotenv():
+        return False
 
 load_dotenv()  # loads variables from .env file
 

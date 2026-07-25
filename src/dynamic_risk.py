@@ -9,7 +9,12 @@ import os
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from dotenv import load_dotenv
+
+try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover - optional dependency fallback
+    def load_dotenv():
+        return False
 
 load_dotenv()  # load variables from .env
 
