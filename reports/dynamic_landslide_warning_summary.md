@@ -10,15 +10,15 @@
 
 ## Current Rainfall Signal
 
-- Max 1-hour rainfall: 1.6 mm
-- Max 3-hour rainfall: 11.1 mm
-- Max 24-hour rainfall: 31.2 mm
-- Max 72-hour rainfall: 73.0 mm
-- Max rainfall trigger score: 0.406
+- Max 1-hour rainfall: 2.8 mm
+- Max 3-hour rainfall: 5.4 mm
+- Max 24-hour rainfall: 40.9 mm
+- Max 72-hour rainfall: 67.1 mm
+- Max rainfall trigger score: 0.409
 
 ## Dynamic Warning Area
 
-- High + Severe warning area: 11.4%
-- Severe warning area: 0.8%
+- High + Severe warning area: 8.3%
+- Severe warning area: 0.0%
 
 This is a dynamic warning layer. The terrain susceptibility map stays static, while the warning score changes when rainfall changes.
