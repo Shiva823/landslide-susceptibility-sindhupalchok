@@ -49,6 +49,26 @@ APP_DATA_JSON = os.path.join(WEB_DATA_DIR, "app-data.json")
 
 WINDOWS = ["combined", "1h", "3h", "24h", "72h"]
 
+# Named locations used by the dashboard's operational risk ranking.  These are
+# town / settlement reference points (not administrative-area averages), so a
+# click in the dashboard can take a user to the same point on the risk map.
+LOCAL_PLACES = [
+    {"name": "Chautara", "latitude": 27.7788, "longitude": 85.7165},
+    {"name": "Melamchi", "latitude": 27.8973, "longitude": 85.5617},
+    {"name": "Bahrabise", "latitude": 27.7774, "longitude": 85.8958},
+    {"name": "Lamosanghu", "latitude": 27.7532, "longitude": 85.8625},
+    {"name": "Jalbire", "latitude": 27.8153, "longitude": 85.8926},
+    {"name": "Balephi", "latitude": 27.7186, "longitude": 85.6830},
+    {"name": "Khadichaur", "latitude": 27.7527, "longitude": 85.8267},
+    {"name": "Lisankhu", "latitude": 27.9560, "longitude": 85.7400},
+    {"name": "Helambu", "latitude": 28.0060, "longitude": 85.5630},
+    {"name": "Tarkeghyang", "latitude": 28.0010, "longitude": 85.5780},
+    {"name": "Bhotang", "latitude": 28.0066, "longitude": 85.6826},
+    {"name": "Thangpalkot", "latitude": 28.0016, "longitude": 85.7355},
+    {"name": "Panchpokhari", "latitude": 28.0424, "longitude": 85.7973},
+    {"name": "Indrawati", "latitude": 27.7243, "longitude": 85.7150},
+]
+
 
 def _ensure_dirs():
     os.makedirs(WEB_ASSET_DIR, exist_ok=True)
@@ -154,6 +174,88 @@ def _export_risk_overlays():
     return risk_bounds, paths
 
 
+def _risk_label(score):
+    if score >= 0.8:
+        return "Severe"
+    if score >= 0.6:
+        return "High"
+    if score >= 0.4:
+        return "Moderate"
+    if score >= 0.2:
+        return "Guarded"
+    return "Low"
+
+
+def _sample_risk_at_place(risk, profile, place):
+    row, column = rasterio.transform.rowcol(
+        profile["transform"], place["longitude"], place["latitude"]
+    )
+    if row < 0 or column < 0 or row >= risk.shape[0] or column >= risk.shape[1]:
+        return None
+    score = float(risk[row, column])
+    if not np.isfinite(score) or score == RISK_NODATA:
+        return None
+    return float(np.clip(score, 0.0, 1.0))
+
+
+def _nearest_rainfall_point(place, rainfall):
+    distances = (
+        (rainfall["longitude"] - place["longitude"]) ** 2
+        + (rainfall["latitude"] - place["latitude"]) ** 2
+    )
+    return rainfall.loc[distances.idxmin()]
+
+
+def _rank_local_places():
+    """Return current, map-clickable risk rankings for each rainfall window."""
+    profile, combined_risk, _, susceptibility, valid_mask, rainfall, xs, ys = (
+        _load_risk_inputs()
+    )
+    rankings = {}
+    for window in WINDOWS:
+        if window == "combined":
+            risk = combined_risk
+        else:
+            trigger = _interpolate_window_trigger(rainfall, xs, ys, window)
+            risk = _calculate_dynamic_risk(susceptibility, valid_mask, trigger)
+
+        ranked = []
+        for place in LOCAL_PLACES:
+            score = _sample_risk_at_place(risk, profile, place)
+            if score is None:
+                continue
+            rainfall_point = _nearest_rainfall_point(place, rainfall)
+            ranked.append(
+                {
+                    **place,
+                    "riskScore": round(score * 100, 1),
+                    "classification": _risk_label(score),
+                    "rain72hMm": round(float(rainfall_point["rain_72h_mm"]), 1),
+                }
+            )
+        rankings[window] = sorted(
+            ranked, key=lambda place: place["riskScore"], reverse=True
+        )[:10]
+
+    rainfall_hotspots = []
+    for _, point in rainfall.nlargest(2, "rain_72h_mm").iterrows():
+        nearest_place = min(
+            LOCAL_PLACES,
+            key=lambda place: (
+                (place["longitude"] - point["longitude"]) ** 2
+                + (place["latitude"] - point["latitude"]) ** 2
+            ),
+        )
+        rainfall_hotspots.append(
+            {
+                "place": nearest_place["name"],
+                "rain24hMm": round(float(point["rain_24h_mm"]), 1),
+                "rain72hMm": round(float(point["rain_72h_mm"]), 1),
+            }
+        )
+    return rankings, rainfall_hotspots
+
+
 def _export_boundary():
     import geopandas as gpd
 
@@ -238,6 +340,7 @@ def _write_app_data(susceptibility_bounds, risk_bounds, risk_overlay_paths):
     severe_area = risk_summary.loc[
         risk_summary["risk_label"] == "Severe", "area_percent"
     ].sum()
+    local_risk_rankings, rainfall_hotspots = _rank_local_places()
 
     data = {
         "generatedAt": str(risk_summary.iloc[0]["generated_at"]),
@@ -261,6 +364,8 @@ def _write_app_data(susceptibility_bounds, risk_bounds, risk_overlay_paths):
             "highSevereArea": float(high_area),
             "severeArea": float(severe_area),
         },
+        "localRiskRankings": local_risk_rankings,
+        "rainfallHotspots": rainfall_hotspots,
         "summaries": {
             "risk": _table(DYNAMIC_RISK_SUMMARY_CSV),
             "susceptibility": _table(CLASS_SUMMARY_CSV),

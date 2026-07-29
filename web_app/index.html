@@ -7,7 +7,7 @@
   <title>Sindhupalchok Landslide Warning</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIINfQwJS7tPHyFhccwF9M1YcS19a8gWg8=" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 
 <body>
@@ -139,13 +139,34 @@
         <p class="interpretation" id="warningReason">Loading interpretation.</p>
       </section>
 
-      <div class="map-info-note">
+      <section class="panel local-risk-panel" aria-label="Highest-risk local places">
+        <div class="panel-title">
+          <h2>Local Risk Ranking</h2>
+          <span class="panel-caption">Top 10</span>
+        </div>
+        <!-- <p class="ranking-intro">Current dynamic-risk score at named local places. Select a place to locate it on the map.</p>   -->
+        <div class="risk-table-wrap">
+          <table class="risk-ranking-table">
+            <thead>
+              <tr><th>Rank</th><th>Place</th><th>Score</th><th>Class</th></tr>
+            </thead>
+            <tbody id="localRiskRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel rainfall-brief" aria-label="Highest rainfall places">
+        <div class="panel-title"><h2>High Rainfall Places</h2></div>
+        <p id="rainfallBrief">Loading the latest rainfall hotspots.</p>
+      </section>
+
+       <!-- <div class="map-info-note">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
         </svg>
-        <span><strong>Dynamic risk</strong> combines the static susceptibility map with recent Open-Meteo rainfall totals. Static terrain susceptibility itself does not change in real time.</span>
-      </div>
+         <span><strong>Dynamic risk</strong> combines the static susceptibility map with recent Open-Meteo rainfall totals. Static terrain susceptibility itself does not change in real time.</span> 
+      </div>  -->
 
       <section class="panel">
         <div class="panel-title">
@@ -283,7 +304,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 
 </html>

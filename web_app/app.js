@@ -310,6 +310,114 @@ function updateHotspots() {
   });
 }
 
+function updateLocalRiskTable() {
+  const tbody = document.getElementById("localRiskRows");
+  if (!tbody) return;
+
+  const windowKey = state.currentWindow || "combined";
+  const rankings =
+    state.data?.localRiskRankings?.[windowKey] ||
+    state.data?.localRiskRankings?.combined ||
+    [];
+
+  tbody.innerHTML = "";
+
+  if (rankings.length === 0) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="4" class="risk-table-empty">No ranking data available</td>`;
+    tbody.appendChild(tr);
+    return;
+  }
+
+  rankings.slice(0, 10).forEach((item, index) => {
+    const tr = document.createElement("tr");
+    tr.className = "risk-place-row";
+    tr.tabIndex = 0;
+
+    const classification = item.classification || "Low";
+    const classCss = `risk-class risk-class-${classification.toLowerCase()}`;
+
+    tr.innerHTML = `
+      <td>#${index + 1}</td>
+      <td><strong>${item.name}</strong></td>
+      <td>${formatNumber(item.riskScore)}</td>
+      <td><span class="${classCss}">${classification}</span></td>
+    `;
+
+    const handleSelectPlace = () => {
+      if (item.latitude && item.longitude && state.map) {
+        const latlng = L.latLng(item.latitude, item.longitude);
+        state.map.setView(latlng, Math.max(state.map.getZoom(), 13), {
+          animate: true,
+        });
+
+        L.popup()
+          .setLatLng(latlng)
+          .setContent(`
+            <strong>${item.name}</strong><br>
+            Risk Score: <strong>${formatNumber(item.riskScore)}</strong> (${classification})<br>
+            72h Rainfall: ${formatNumber(item.rain72hMm)} mm
+          `)
+          .openOn(state.map);
+      }
+    };
+
+    tr.addEventListener("click", handleSelectPlace);
+    tr.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleSelectPlace();
+      }
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function updateRainfallBrief() {
+  const briefEl = document.getElementById("rainfallBrief");
+  if (!briefEl) return;
+
+  const cards = state.data?.cards || {};
+  const maxRain72h = cards.maxRain72h || 0;
+  const rankings = state.data?.localRiskRankings?.combined || [];
+
+  const topPlaces = [...rankings]
+    .sort((a, b) => Number(b.rain72hMm || 0) - Number(a.rain72hMm || 0))
+    .slice(0, 4);
+
+  if (topPlaces.length === 0) {
+    briefEl.textContent = "No high rainfall place data available for this run.";
+    return;
+  }
+
+  const placesHtml = topPlaces
+    .map(
+      (p) =>
+        `<span class="rainfall-place-item" data-lat="${p.latitude}" data-lon="${p.longitude}" style="cursor:pointer; font-weight:600; text-decoration:underline;">${p.name} (${formatNumber(p.rain72hMm)} mm)</span>`,
+    )
+    .join(", ");
+
+  briefEl.innerHTML = `
+    <span>Peak 72h total reaches <strong>${formatNumber(maxRain72h)} mm</strong>.</span>
+    <span>Highest rainfall places: ${placesHtml}.</span>
+  `;
+
+  briefEl.querySelectorAll(".rainfall-place-item").forEach((el) => {
+    el.addEventListener("click", () => {
+      const lat = parseFloat(el.dataset.lat);
+      const lon = parseFloat(el.dataset.lon);
+      if (lat && lon && state.map) {
+        state.map.setView([lat, lon], 13, { animate: true });
+        L.popup()
+          .setLatLng([lat, lon])
+          .setContent(`<strong>${el.textContent}</strong><br>Rainfall Hotspot Location`)
+          .openOn(state.map);
+      }
+    });
+  });
+}
+
 function refreshRiskLayer(windowName) {
   state.currentWindow = windowName;
   if (state.riskLayer && state.map.hasLayer(state.riskLayer)) {
@@ -323,6 +431,7 @@ function refreshRiskLayer(windowName) {
   if (document.getElementById("riskToggle").checked) {
     state.riskLayer.addTo(state.map);
   }
+  updateLocalRiskTable();
 }
 
 function coordinateText(latlng) {
@@ -440,6 +549,8 @@ async function reloadDashboardInPlace() {
     updateRainfallBars();
     updateValidationSignal();
     updateHotspots();
+    updateLocalRiskTable();
+    updateRainfallBrief();
   } catch (err) {
     console.error("In-place reload failed:", err);
   }
@@ -620,6 +731,8 @@ async function start() {
     updateRainfallBars();
     updateValidationSignal();
     updateHotspots();
+    updateLocalRiskTable();
+    updateRainfallBrief();
     bindControls();
     bindMapClickLookup();
   } catch (error) {
