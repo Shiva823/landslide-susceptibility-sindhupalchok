@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T15:11:59.057852+05:45",
-  "rainfallLatestTime": "2026-12-05T15:00:00",
+  "generatedAt": "2026-12-05T16:51:43.753635+05:45",
+  "rainfallLatestTime": "2026-12-05T16:45:00",
   "bounds": {
     "susceptibility": [
       [
@@ -35,97 +35,15 @@
   },
   "cards": {
     "maxRain1h": 0.1,
-    "maxRain3h": 0.5,
-    "maxRain24h": 0.8,
-    "maxRain72h": 1.5,
-    "maxTrigger": 0.0125,
-    "highSevereArea": 1.843586104987006,
+    "maxRain3h": 0.30000000000000004,
+    "maxRain24h": 0.5,
+    "maxRain72h": 1.6,
+    "maxTrigger": 0.008888888888888889,
+    "highSevereArea": 1.841695740367711,
     "severeArea": 0.0
   },
   "localRiskRankings": {
     "combined": [
-      {
-        "name": "Chautara",
-        "latitude": 27.7788,
-        "longitude": 85.7165,
-        "riskScore": 40.8,
-        "classification": "Moderate",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Lamosanghu",
-        "latitude": 27.7532,
-        "longitude": 85.8625,
-        "riskScore": 36.7,
-        "classification": "Guarded",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Bahrabise",
-        "latitude": 27.7774,
-        "longitude": 85.8958,
-        "riskScore": 30.1,
-        "classification": "Guarded",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Jalbire",
-        "latitude": 27.8153,
-        "longitude": 85.8926,
-        "riskScore": 25.9,
-        "classification": "Guarded",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Balephi",
-        "latitude": 27.7186,
-        "longitude": 85.683,
-        "riskScore": 24.9,
-        "classification": "Guarded",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Helambu",
-        "latitude": 28.006,
-        "longitude": 85.563,
-        "riskScore": 24.8,
-        "classification": "Guarded",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Melamchi",
-        "latitude": 27.8973,
-        "longitude": 85.5617,
-        "riskScore": 11.3,
-        "classification": "Low",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Bhotang",
-        "latitude": 28.0066,
-        "longitude": 85.6826,
-        "riskScore": 9.4,
-        "classification": "Low",
-        "rain72hMm": 1.3
-      },
-      {
-        "name": "Lisankhu",
-        "latitude": 27.956,
-        "longitude": 85.74,
-        "riskScore": 9.1,
-        "classification": "Low",
-        "rain72hMm": 0.0
-      },
-      {
-        "name": "Khadichaur",
-        "latitude": 27.7527,
-        "longitude": 85.8267,
-        "riskScore": 8.1,
-        "classification": "Low",
-        "rain72hMm": 0.0
-      }
-    ],
-    "1h": [
       {
         "name": "Chautara",
         "latitude": 27.7788,
@@ -207,6 +125,88 @@
         "rain72hMm": 0.0
       }
     ],
+    "1h": [
+      {
+        "name": "Chautara",
+        "latitude": 27.7788,
+        "longitude": 85.7165,
+        "riskScore": 40.8,
+        "classification": "Moderate",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Lamosanghu",
+        "latitude": 27.7532,
+        "longitude": 85.8625,
+        "riskScore": 36.7,
+        "classification": "Guarded",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Bahrabise",
+        "latitude": 27.7774,
+        "longitude": 85.8958,
+        "riskScore": 30.1,
+        "classification": "Guarded",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Jalbire",
+        "latitude": 27.8153,
+        "longitude": 85.8926,
+        "riskScore": 25.9,
+        "classification": "Guarded",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Balephi",
+        "latitude": 27.7186,
+        "longitude": 85.683,
+        "riskScore": 24.9,
+        "classification": "Guarded",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Helambu",
+        "latitude": 28.006,
+        "longitude": 85.563,
+        "riskScore": 24.8,
+        "classification": "Guarded",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Melamchi",
+        "latitude": 27.8973,
+        "longitude": 85.5617,
+        "riskScore": 11.3,
+        "classification": "Low",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Lisankhu",
+        "latitude": 27.956,
+        "longitude": 85.74,
+        "riskScore": 9.1,
+        "classification": "Low",
+        "rain72hMm": 0.0
+      },
+      {
+        "name": "Bhotang",
+        "latitude": 28.0066,
+        "longitude": 85.6826,
+        "riskScore": 9.0,
+        "classification": "Low",
+        "rain72hMm": 1.3
+      },
+      {
+        "name": "Khadichaur",
+        "latitude": 27.7527,
+        "longitude": 85.8267,
+        "riskScore": 8.1,
+        "classification": "Low",
+        "rain72hMm": 0.0
+      }
+    ],
     "3h": [
       {
         "name": "Chautara",
@@ -268,7 +268,7 @@
         "name": "Bhotang",
         "latitude": 28.0066,
         "longitude": 85.6826,
-        "riskScore": 9.4,
+        "riskScore": 9.2,
         "classification": "Low",
         "rain72hMm": 1.3
       },
@@ -457,12 +457,12 @@
   "rainfallHotspots": [
     {
       "place": "Tarkeghyang",
-      "rain24hMm": 0.8,
-      "rain72hMm": 1.5
+      "rain24hMm": 0.5,
+      "rain72hMm": 1.6
     },
     {
       "place": "Bhotang",
-      "rain24hMm": 0.6,
+      "rain24hMm": 0.5,
       "rain72hMm": 1.3
     }
   ],
@@ -472,53 +472,53 @@
         "risk_label": "Low",
         "risk_min": 0.0,
         "risk_max": 0.2,
-        "pixel_count": 1898995,
-        "area_percent": 60.8439484782725,
-        "generated_at": "2026-12-05T15:11:59.057852+05:45",
+        "pixel_count": 1899375,
+        "area_percent": 60.85612370802389,
+        "generated_at": "2026-12-05T16:51:43.753635+05:45",
         "max_rain_1h_mm": 0.1,
-        "max_rain_3h_mm": 0.5,
-        "max_rain_24h_mm": 0.8,
-        "max_rain_72h_mm": 1.5,
-        "max_trigger_score": 0.0125
+        "max_rain_3h_mm": 0.30000000000000004,
+        "max_rain_24h_mm": 0.5,
+        "max_rain_72h_mm": 1.6,
+        "max_trigger_score": 0.008888888888888889
       },
       {
         "risk_label": "Guarded",
         "risk_min": 0.2,
         "risk_max": 0.4,
-        "pixel_count": 685762,
-        "area_percent": 21.97186817045706,
-        "generated_at": "2026-12-05T15:11:59.057852+05:45",
+        "pixel_count": 685534,
+        "area_percent": 21.964563032606225,
+        "generated_at": "2026-12-05T16:51:43.753635+05:45",
         "max_rain_1h_mm": 0.1,
-        "max_rain_3h_mm": 0.5,
-        "max_rain_24h_mm": 0.8,
-        "max_rain_72h_mm": 1.5,
-        "max_trigger_score": 0.0125
+        "max_rain_3h_mm": 0.30000000000000004,
+        "max_rain_24h_mm": 0.5,
+        "max_rain_72h_mm": 1.6,
+        "max_trigger_score": 0.008888888888888889
       },
       {
         "risk_label": "Moderate",
         "risk_min": 0.4,
         "risk_max": 0.6,
-        "pixel_count": 478794,
-        "area_percent": 15.34059724628343,
-        "generated_at": "2026-12-05T15:11:59.057852+05:45",
+        "pixel_count": 478701,
+        "area_percent": 15.337617519002169,
+        "generated_at": "2026-12-05T16:51:43.753635+05:45",
         "max_rain_1h_mm": 0.1,
-        "max_rain_3h_mm": 0.5,
-        "max_rain_24h_mm": 0.8,
-        "max_rain_72h_mm": 1.5,
-        "max_trigger_score": 0.0125
+        "max_rain_3h_mm": 0.30000000000000004,
+        "max_rain_24h_mm": 0.5,
+        "max_rain_72h_mm": 1.6,
+        "max_trigger_score": 0.008888888888888889
       },
       {
         "risk_label": "High",
         "risk_min": 0.6,
         "risk_max": 0.8,
-        "pixel_count": 57540,
-        "area_percent": 1.843586104987006,
-        "generated_at": "2026-12-05T15:11:59.057852+05:45",
+        "pixel_count": 57481,
+        "area_percent": 1.841695740367711,
+        "generated_at": "2026-12-05T16:51:43.753635+05:45",
         "max_rain_1h_mm": 0.1,
-        "max_rain_3h_mm": 0.5,
-        "max_rain_24h_mm": 0.8,
-        "max_rain_72h_mm": 1.5,
-        "max_trigger_score": 0.0125
+        "max_rain_3h_mm": 0.30000000000000004,
+        "max_rain_24h_mm": 0.5,
+        "max_rain_72h_mm": 1.6,
+        "max_trigger_score": 0.008888888888888889
       },
       {
         "risk_label": "Severe",
@@ -526,12 +526,12 @@
         "risk_max": 1.0,
         "pixel_count": 0,
         "area_percent": 0.0,
-        "generated_at": "2026-12-05T15:11:59.057852+05:45",
+        "generated_at": "2026-12-05T16:51:43.753635+05:45",
         "max_rain_1h_mm": 0.1,
-        "max_rain_3h_mm": 0.5,
-        "max_rain_24h_mm": 0.8,
-        "max_rain_72h_mm": 1.5,
-        "max_trigger_score": 0.0125
+        "max_rain_3h_mm": 0.30000000000000004,
+        "max_rain_24h_mm": 0.5,
+        "max_rain_72h_mm": 1.6,
+        "max_trigger_score": 0.008888888888888889
       }
     ],
     "susceptibility": [
@@ -596,7 +596,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -608,7 +608,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -620,7 +620,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -632,7 +632,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -644,7 +644,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -656,7 +656,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -668,7 +668,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -680,7 +680,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -692,7 +692,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -704,7 +704,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -716,7 +716,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -728,7 +728,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -740,7 +740,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -752,7 +752,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -764,7 +764,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -776,7 +776,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -788,7 +788,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -800,7 +800,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -812,8 +812,8 @@
         "rain_72h_mm": 0.2,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
-        "rainfall_trigger_score": 0.0011111111111111
+        "latest_time": "2026-12-05T16:45:00",
+        "rainfall_trigger_score": 0.0011111111111111111
       },
       {
         "longitude": 85.53066953342864,
@@ -824,32 +824,32 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
         "longitude": 85.61971280485722,
-        "latitude": 28.033966683714457,
-        "rain_1h_mm": 0.0,
-        "rain_3h_mm": 0.1,
-        "rain_24h_mm": 0.8,
-        "rain_72h_mm": 1.5,
-        "current_rain_mm": 0.0,
-        "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
-        "rainfall_trigger_score": 0.0083333333333333
-      },
-      {
-        "longitude": 85.7087560762858,
         "latitude": 28.033966683714457,
         "rain_1h_mm": 0.1,
-        "rain_3h_mm": 0.5,
-        "rain_24h_mm": 0.6,
-        "rain_72h_mm": 1.3000000000000005,
+        "rain_3h_mm": 0.1,
+        "rain_24h_mm": 0.5,
+        "rain_72h_mm": 1.6,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.03,
-        "latest_time": "2026-12-05T15:00:00",
-        "rainfall_trigger_score": 0.0125
+        "latest_time": "2026-12-05T16:45:00",
+        "rainfall_trigger_score": 0.008888888888888889
+      },
+      {
+        "longitude": 85.7087560762858,
+        "latitude": 28.033966683714457,
+        "rain_1h_mm": 0.0,
+        "rain_3h_mm": 0.30000000000000004,
+        "rain_24h_mm": 0.5,
+        "rain_72h_mm": 1.3,
+        "current_rain_mm": 0.0,
+        "current_precipitation_mm": 0.0,
+        "latest_time": "2026-12-05T16:45:00",
+        "rainfall_trigger_score": 0.0075000000000000015
       },
       {
         "longitude": 85.79779934771437,
@@ -860,7 +860,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
@@ -872,56 +872,56 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
         "longitude": 85.53066953342864,
-        "latitude": 28.11867617885732,
+        "latitude": 28.118676178857317,
         "rain_1h_mm": 0.0,
         "rain_3h_mm": 0.0,
         "rain_24h_mm": 0.0,
         "rain_72h_mm": 0.2,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
-        "rainfall_trigger_score": 0.0011111111111111
+        "latest_time": "2026-12-05T16:45:00",
+        "rainfall_trigger_score": 0.0011111111111111111
       },
       {
         "longitude": 85.61971280485722,
-        "latitude": 28.11867617885732,
+        "latitude": 28.118676178857317,
         "rain_1h_mm": 0.0,
         "rain_3h_mm": 0.0,
         "rain_24h_mm": 0.0,
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       },
       {
         "longitude": 85.7087560762858,
-        "latitude": 28.11867617885732,
+        "latitude": 28.118676178857317,
         "rain_1h_mm": 0.0,
         "rain_3h_mm": 0.0,
         "rain_24h_mm": 0.0,
         "rain_72h_mm": 0.1,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
-        "rainfall_trigger_score": 0.0005555555555555
+        "latest_time": "2026-12-05T16:45:00",
+        "rainfall_trigger_score": 0.0005555555555555556
       },
       {
         "longitude": 85.79779934771437,
-        "latitude": 28.11867617885732,
+        "latitude": 28.118676178857317,
         "rain_1h_mm": 0.0,
         "rain_3h_mm": 0.0,
         "rain_24h_mm": 0.0,
         "rain_72h_mm": 0.1,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
-        "rainfall_trigger_score": 0.0005555555555555
+        "latest_time": "2026-12-05T16:45:00",
+        "rainfall_trigger_score": 0.0005555555555555556
       },
       {
         "longitude": 85.73951107592136,
@@ -932,7 +932,7 @@
         "rain_72h_mm": 0.0,
         "current_rain_mm": 0.0,
         "current_precipitation_mm": 0.0,
-        "latest_time": "2026-12-05T15:00:00",
+        "latest_time": "2026-12-05T16:45:00",
         "rainfall_trigger_score": 0.0
       }
     ]

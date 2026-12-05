@@ -2,7 +2,7 @@
 
 ## Proposed title
 
-Landslide Susceptibility Mapping and Dynamic Rainfall-Based Warning Visualization for Sindhupalchok District, Nepal
+Geospatial Machine-Learning-Based Landslide Susceptibility Mapping and Rainfall-Responsive Warning Visualization for Sindhupalchok District, Nepal
 
 ## Sections
 
