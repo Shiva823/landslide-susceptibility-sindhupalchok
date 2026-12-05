@@ -103,7 +103,7 @@ scipy==1.17.1
 seaborn==0.13.2
 Send2Trash==2.1.0
 setuptools==82.0.1
-shap==0.52.0
+shap==0.54.1
 shapely==2.1.2
 six==1.17.0
 slicer==0.0.8
